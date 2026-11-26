@@ -99,6 +99,19 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API health endpoint is 
 
 The seed script is safe to run repeatedly because it does not duplicate accounts or stores with existing emails.
 
+## Included sample data
+
+On a fresh database, running `npm run db:seed` creates four stores with deliberately different ratings so the application is useful immediately after setup:
+
+| Store | Example average | Reviews |
+| --- | ---: | ---: |
+| The Courtyard Coffee House | 5.00 | 4 |
+| Neighborhood Market and Goods | 4.75 | 4 |
+| Saffron Wellness and Care | 4.25 | 4 |
+| Mango Leaf Family Grocers | 3.00 | 4 |
+
+It also creates three additional normal users and three additional store owners. All seeded normal users use `User@1234`; all seeded store owners use `Owner@1234`. Sign in as a normal user to browse the different averages and submit a rating, or sign in as a store owner to view the feedback for that owner's store.
+
 ## Project structure
 
 ```text
