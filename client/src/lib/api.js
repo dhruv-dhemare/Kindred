@@ -7,6 +7,10 @@ export const request = async (path, options = {}) => {
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers }
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'Something went wrong');
+  if (!response.ok) {
+    const error = new Error(data.error || 'Something went wrong');
+    error.details = data.details || {};
+    throw error;
+  }
   return data;
 };
